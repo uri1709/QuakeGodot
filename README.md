@@ -1,5 +1,7 @@
 # QuakeGodot
 
+https://uri1709.github.io/QuakeGodot/
+
 Мини-шутер на **Godot 4.7.2** (GDScript, Forward Plus на десктопе, Compatibility в вебе).
 
 Цель: убить 10 врагов, затем появится босс.
