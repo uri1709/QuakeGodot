@@ -2,6 +2,9 @@
 Godot_v*.exe
 Godot_v*.zip
 
+# Local backups of the project
+backup/
+
 # Godot editor cache / generated files
 .godot/
 /android/
