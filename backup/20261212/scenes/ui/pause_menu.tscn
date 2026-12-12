@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+script = ExtResource("1_pause")
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 220.0
+offset_right = 790.0
+offset_bottom = 270.0
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Panel"]
+offset_left = 540.0
+offset_top = 300.0
+offset_right = 740.0
+offset_bottom = 460.0
+theme_override_constants/separation = 16
+
+[node name="ResumeButton" type="Button" parent="Panel/Buttons"]
+layout_mode = 2
+text = "Resume (Esc)"
+
+[node name="RestartButton" type="Button" parent="Panel/Buttons"]
+layout_mode = 2
+text = "Restart (F5)"
+
+[node name="QuitButton" type="Button" parent="Panel/Buttons"]
+layout_mode = 2
+text = "Quit to Desktop"

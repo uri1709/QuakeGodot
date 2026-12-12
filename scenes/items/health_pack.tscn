@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/health_pack.gd" id="1_healthpack"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_healthpack"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_healthpack"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="HealthPack" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_healthpack")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_healthpack")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_healthpack")

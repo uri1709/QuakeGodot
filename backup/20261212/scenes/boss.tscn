@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1_boss"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/enemy_bolt.tscn" id="2_bolt"]
+[ext_resource type="Script" path="res://scripts/humanoid.gd" id="3_humanoid"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss"]
+radius = 0.5
+height = 2.2
+
+[node name="Boss" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_boss")
+max_health = 400
+move_speed = 7.0
+preferred_distance = 10.0
+detection_range = 100.0
+attack_range = 45.0
+fire_cooldown = 0.7
+bolt_damage = 20
+bolt_scene = ExtResource("2_bolt")
+
+[node name="Body" type="Node3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+script = ExtResource("3_humanoid")
+body_color = Color(0.55, 0.15, 0.75, 1)
+limb_color = Color(0.35, 0.08, 0.5, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_boss")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0.6)

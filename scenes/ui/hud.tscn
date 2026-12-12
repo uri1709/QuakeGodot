@@ -1,0 +1,78 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Crosshair" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="HBar" type="ColorRect" parent="Crosshair"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -1.0
+offset_right = 8.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9, 0.95, 1, 0.85)
+
+[node name="VBar" type="ColorRect" parent="Crosshair"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 1.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.9, 0.95, 1, 0.85)
+
+[node name="BottomLeft" type="VBoxContainer" parent="."]
+offset_left = 24.0
+offset_top = 640.0
+offset_right = 400.0
+offset_bottom = 704.0
+mouse_filter = 2
+
+[node name="HealthLabel" type="Label" parent="BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+text = "HP: 100"
+
+[node name="WeaponLabel" type="Label" parent="BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+text = "Weapon: Railgun"
+
+[node name="Objective" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 24.0
+offset_right = 840.0
+offset_bottom = 56.0
+mouse_filter = 2
+text = "Enemies: 0 / 10"
+horizontal_alignment = 1
+
+[node name="BossPanel" type="VBoxContainer" parent="."]
+offset_left = 340.0
+offset_top = 70.0
+offset_right = 940.0
+offset_bottom = 120.0
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="BossPanel"]
+layout_mode = 2
+mouse_filter = 2
+text = "BOSS"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="BossPanel"]
+layout_mode = 2
+mouse_filter = 2
+max_value = 400.0
+value = 400.0

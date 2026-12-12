@@ -1,0 +1,16 @@
+# Godot engine binaries (do NOT commit the editor/runtime)
+Godot_v*.exe
+Godot_v*.zip
+
+# Godot editor cache / generated files
+.godot/
+/android/
+*.translation
+
+# Exported web build (produced by CI or manual export)
+docs/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.tmp
